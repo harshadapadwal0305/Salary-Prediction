@@ -1,32 +1,39 @@
 
 # Salary Prediction System 💼
 
-A Machine Learning based Salary Prediction System that estimates an employee's annual salary based on their age and years of professional experience.
+A Machine Learning based web application that predicts an employee's estimated annual salary based on their age and years of professional experience.
 
-## Features
+The application uses a trained Linear Regression model and provides an interactive interface built with HTML, CSS, JavaScript and Bootstrap.
 
-- Predicts estimated salary using Machine Learning.
+## ✨ Features
+
+- Predicts estimated annual salary using Machine Learning.
 - Takes age and years of experience as input.
 - Uses a trained Linear Regression model.
-- Uses MinMaxScaler for data preprocessing.
-- FastAPI backend for salary prediction.
-- Interactive frontend using HTML, CSS, JavaScript and Bootstrap.
-- Input validation for age and work experience.
-- Displays estimated annual salary in Indian Rupees.
+- Uses MinMaxScaler for input preprocessing.
+- FastAPI backend for handling predictions.
+- Interactive and responsive frontend.
+- Input validation for age (18–60 years).
+- Experience validation based on employee age.
+- Displays predicted salary in Indian Rupees (₹).
+- Error handling for invalid inputs and predictions.
 
-## Technologies Used
+## 🛠️ Technologies Used
 
-- Python
-- Machine Learning
-- Linear Regression
-- FastAPI
-- Scikit-learn
-- HTML
-- CSS
-- JavaScript
-- Bootstrap
+| Technology | Purpose |
+|---|---|
+| Python | Backend programming |
+| Machine Learning | Salary prediction |
+| Linear Regression | Prediction algorithm |
+| Scikit-learn | Model training and preprocessing |
+| MinMaxScaler | Feature scaling |
+| FastAPI | REST API development |
+| HTML | Frontend structure |
+| CSS | Styling |
+| JavaScript | Frontend functionality |
+| Bootstrap | Responsive design |
 
-## Project Structure
+## 📁 Project Structure
 
 ```text
 Salary-Prediction/
@@ -34,42 +41,71 @@ Salary-Prediction/
 ├── frontend/
 │   └── index.html
 │
+├── sal_app.py
 ├── final_model.pkl
 ├── scaler.pkl
 ├── model_building.ipynb
 ├── requirements.txt
-├── sal_app.py
+├── .gitignore
 └── README.md
 ```
 
-## Installation and Setup
+## ⚙️ Installation and Setup
 
-1. Clone this repository.
+### 1. Clone the Repository
 
-2. Install the required dependencies:
+```bash
+git clone https://github.com/harshadapadwal0305/Salary-Prediction.git
+```
+
+### 2. Navigate to the Project Folder
+
+```bash
+cd Salary-Prediction
+```
+
+### 3. Install Required Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-3. Run the FastAPI application:
+### 4. Run the FastAPI Application
 
 ```bash
 uvicorn sal_app:app --reload
 ```
 
-4. Open your browser and visit:
+### 5. Open in Browser
+
+Visit:
 
 ```text
 http://127.0.0.1:8000
 ```
 
-## Machine Learning Model
+## 🤖 Machine Learning Model
 
-The project uses a trained Linear Regression model to predict salary based on employee age and years of experience.
+This project uses a trained Linear Regression algorithm to estimate salary based on:
 
-MinMaxScaler is used to scale the input data before prediction.
+- Age
+- Years of Experience
 
-## Author
+MinMaxScaler is used to scale the input features before passing them to the trained model.
+
+## 🔍 Input Validation
+
+The application includes validation to ensure:
+
+- Employee age must be between 18 and 60 years.
+- Experience cannot be negative.
+- Experience cannot exceed the maximum possible working years based on age.
+- Invalid or negative salary predictions are handled with error messages.
+
+## 👩‍💻 Author
 
 **Harshada Padwal**
+
+---
+
+⭐ If you find this project useful, feel free to explore the repository!
