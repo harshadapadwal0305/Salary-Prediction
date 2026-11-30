@@ -1,1 +1,403 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SalaryIQ | Smart Salary Prediction</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: #f3f6fc;
+    color: #172b4d;
+}
+
+.navbar {
+    background: white;
+    padding: 17px 7%;
+    border-bottom: 1px solid #e8edf5;
+}
+
+.brand {
+    font-size: 23px;
+    font-weight: 800;
+    color: #173b70;
+    letter-spacing: -1px;
+}
+
+.brand span { color: #4389e8; }
+
+.nav-label {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.hero {
+    background: linear-gradient(120deg, #102e59, #1c508d);
+    padding: 65px 20px 115px;
+    color: white;
+    text-align: center;
+}
+
+.hero .tag {
+    display: inline-block;
+    padding: 8px 16px;
+    border: 1px solid #6489b8;
+    border-radius: 30px;
+    color: #d6e7ff;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 44px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+.hero p {
+    color: #c4d5ed;
+    max-width: 550px;
+    margin: 15px auto 0;
+    line-height: 1.7;
+}
+
+.main-container {
+    max-width: 1000px;
+    margin: -65px auto 0;
+    padding: 0 20px;
+    position: relative;
+}
+
+.main-card {
+    background: white;
+    border: 1px solid #e8edf5;
+    border-radius: 20px;
+    padding: 38px;
+    box-shadow: 0 18px 55px rgba(26, 55, 96, 0.10);
+}
+
+.section-heading {
+    font-size: 21px;
+    font-weight: 750;
+    color: #173b70;
+}
+
+.section-subtitle {
+    color: #8491a5;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.input-card {
+    background: #f8faff;
+    border: 1px solid #e7edf7;
+    border-radius: 14px;
+    padding: 20px;
+    height: 100%;
+    transition: .2s;
+}
+
+.input-card:focus-within {
+    border-color: #76a9ed;
+    box-shadow: 0 0 0 3px #eaf2ff;
+}
+
+.input-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #e8f1ff;
+    font-size: 21px;
+    margin-bottom: 17px;
+}
+
+.form-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #273d5c;
+    margin-bottom: 10px;
+}
+
+.form-control {
+    border: 1px solid #dce4f0;
+    border-radius: 9px;
+    padding: 13px;
+    background: white;
+    font-size: 14px;
+}
+
+.form-control:focus {
+    border-color: #4389e8;
+    box-shadow: 0 0 0 3px #eaf2ff;
+}
+
+.input-hint {
+    color: #94a0b2;
+    font-size: 11px;
+    margin-top: 9px;
+}
+
+.predict-btn {
+    background: linear-gradient(100deg, #225ba0, #4389e8);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 11px;
+    font-weight: 700;
+    font-size: 15px;
+    transition: .2s;
+}
+
+.predict-btn:hover {
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px #4389e855;
+}
+
+.predict-btn:disabled {
+    opacity: .7;
+}
+
+.result-card {
+    background: linear-gradient(120deg, #e9f8f0, #f4fbf7);
+    border: 1px solid #ccebd9;
+    border-radius: 15px;
+    padding: 28px;
+}
+
+.result-label {
+    color: #43775a;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#salary {
+    color: #16834c;
+    font-size: clamp(27px, 5vw, 38px);
+    font-weight: 800;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.footer {
+    text-align: center;
+    color: #95a1b2;
+    font-size: 12px;
+    padding: 35px 10px;
+}
+
+@media(max-width: 600px) {
+    .main-card { padding: 23px 18px; }
+    .hero { padding-top: 45px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar d-flex justify-content-between align-items-center">
+    <div class="brand">Salary<span>IQ.</span></div>
+    <div class="nav-label">AI POWERED PREDICTION</div>
+</nav>
+
+<section class="hero">
+    <div class="tag">✦ MACHINE LEARNING PROJECT</div>
+    <h1>Discover Your Earning Potential</h1>
+    <p>
+        Get an estimated salary based on your age and professional
+        experience using our machine learning model.
+    </p>
+</section>
+
+<main class="main-container">
+    <div class="main-card">
+
+        <div class="mb-4">
+            <div class="section-heading">Employee Information</div>
+            <div class="section-subtitle">
+                Enter your details below to estimate your salary.
+            </div>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <div class="input-card">
+                    <div class="input-icon">🎂</div>
+                    <label for="age" class="form-label">Your Age</label>
+                    <input type="number" id="age"
+                           class="form-control"
+                           min="18" max="60" step="1"
+                           placeholder="e.g. 25">
+                    <div class="input-hint">
+                        Enter your current age in years (18–60)
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="input-card">
+                    <div class="input-icon">💼</div>
+                    <label for="exp" class="form-label">
+                        Years of Experience
+                    </label>
+                    <input type="number" id="exp"
+                           class="form-control"
+                           min="0" max="42" step="0.1"
+                           placeholder="e.g. 3">
+                    <div class="input-hint">
+                        Experience cannot exceed your age minus 18
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="errorMessage"
+             class="alert alert-danger d-none mt-4"></div>
+
+        <button id="predictButton"
+                class="btn predict-btn w-100 mt-4"
+                onclick="predictSalary()">
+            ✨ &nbsp; Predict My Salary
+        </button>
+
+        <div id="resultSection" class="result-card d-none mt-4 text-center">
+            <div class="result-label">YOUR ESTIMATED ANNUAL SALARY</div>
+            <div id="salary"></div>
+            <div class="text-muted small">
+                Prediction generated using Machine Learning
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<footer class="footer">
+    SalaryIQ · Salary Prediction System · Powered by Machine Learning
+</footer>
+
+<script>
+async function predictSalary() {
+
+    const age = document.getElementById("age").value;
+    const exp = document.getElementById("exp").value;
+
+    const error = document.getElementById("errorMessage");
+    const result = document.getElementById("resultSection");
+    const button = document.getElementById("predictButton");
+
+    // Hide previous messages and results
+    error.classList.add("d-none");
+    result.classList.add("d-none");
+
+    // Check empty fields
+    if (age === "" || exp === "") {
+        error.innerText = "Please fill in all fields.";
+        error.classList.remove("d-none");
+        return;
+    }
+
+    const ageValue = Number(age);
+    const expValue = Number(exp);
+
+    // Check valid numbers
+    if (!Number.isFinite(ageValue) || !Number.isFinite(expValue)) {
+        error.innerText = "Please enter valid numeric values.";
+        error.classList.remove("d-none");
+        return;
+    }
+
+    // Age validation
+    if (!Number.isInteger(ageValue) || ageValue < 18 || ageValue > 60) {
+        error.innerText =
+            "Age must be a whole number between 18 and 60 years.";
+        error.classList.remove("d-none");
+        return;
+    }
+
+    // Experience validation
+    if (expValue < 0 || expValue > 42) {
+        error.innerText =
+            "Experience must be between 0 and 42 years.";
+        error.classList.remove("d-none");
+        return;
+    }
+
+    // Experience cannot exceed years since age 18
+    const maxExperience = ageValue - 18;
+
+    if (expValue > maxExperience) {
+        error.innerText =
+            `Experience cannot be more than ${maxExperience} years for your age.`;
+        error.classList.remove("d-none");
+        return;
+    }
+
+    button.disabled = true;
+    button.innerText = "Calculating your salary...";
+
+    try {
+
+        const response = await fetch("/predict", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                age: ageValue,
+                exp: expValue
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.detail || "Prediction failed. Please check your inputs."
+            );
+        }
+
+        const salary = Number(data["Predicted Salary"]);
+
+        if (!Number.isFinite(salary) || salary < 0) {
+            throw new Error("Unable to generate a valid salary prediction.");
+        }
+
+        document.getElementById("salary").innerText =
+            "₹ " + salary.toLocaleString("en-IN", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+
+        result.classList.remove("d-none");
+
+    } catch (err) {
+
+        error.innerText = err.message ||
+            "Unable to connect to the prediction server.";
+
+        error.classList.remove("d-none");
+
+    } finally {
+
+        button.disabled = false;
+        button.innerText = "✨  Predict My Salary";
+
+    }
+}
+</script>
+
+</body>
+</html>
